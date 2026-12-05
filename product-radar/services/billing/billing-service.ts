@@ -475,7 +475,6 @@ export async function accountBillingView(userId: string) {
         currency: payments.currency,
         status: payments.status,
         reviewStatus: payments.reviewStatus,
-        reviewReason: payments.reviewReason,
         purchasedAt: payments.purchasedAt,
       })
       .from(payments)

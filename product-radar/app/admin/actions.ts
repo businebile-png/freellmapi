@@ -28,6 +28,14 @@ import { purgeDemoData, seedDemoData } from "@/services/demo";
 import { isJobKey, runJob } from "@/services/jobs";
 import { REVIEW_REASON_LABELS } from "./labels";
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function messageId(form: FormData): string {
+  const id = field(form, "messageId");
+  if (!UUID.test(id)) throw new AccessError("Message introuvable.");
+  return id;
+}
+
 async function staffActor(): Promise<Actor> {
   const user = await requireRole(["admin", "support"]);
   return { id: user.id, role: roleOf(user) };
@@ -285,7 +293,7 @@ export async function purgeDemoAction(_: ActionResult, form: FormData): Promise<
 export async function markMessageHandledAction(_: ActionResult, form: FormData): Promise<ActionResult> {
   try {
     const actor = await staffActor();
-    await markContactHandled(actor, field(form, "messageId"));
+    await markContactHandled(actor, messageId(form));
     refresh();
     return success("Message marqué comme traité.");
   } catch (error) {
@@ -296,7 +304,7 @@ export async function markMessageHandledAction(_: ActionResult, form: FormData):
 export async function deleteMessageAction(_: ActionResult, form: FormData): Promise<ActionResult> {
   try {
     const actor = await adminActor();
-    await deleteContactMessage(actor, field(form, "messageId"));
+    await deleteContactMessage(actor, messageId(form));
     refresh();
     return success("Message supprimé.");
   } catch (error) {
