@@ -9,7 +9,7 @@ Chaque résultat ci-dessous vient d’une commande réellement exécutée sur le
 | --- | --- | --- |
 | Types | `npx tsc --noEmit` | 0 erreur |
 | Lint | `npx eslint .` | 0 erreur, 0 avertissement |
-| Tests unitaires et d’intégration | `npm test` (PostgreSQL de test) | **71 / 71** réussis, 9 fichiers |
+| Tests unitaires et d’intégration | `npm test` (PostgreSQL de test) | **72 / 72** réussis, 9 fichiers |
 | Tests de bout en bout | `npm run test:e2e` sur le **build de production autonome** | **48 / 48** réussis, 10 fichiers |
 | Build de production | `npm run build` | réussi : 53 entrées (39 pages, 9 routes d’API, robots, sitemap, icône, 2 pages d’erreur) |
 | Accessibilité | axe-core, règles WCAG 2.2 A et AA, 36 pages | 0 violation (2 corrigées pendant l’audit) |
@@ -23,9 +23,9 @@ Environnement de mesure : conteneur Linux, 4 processeurs virtuels Intel Xeon 2,3
 
 ## Ce que couvrent les tests
 
-### Vitest (71 tests)
+### Vitest (72 tests)
 
-- **Offre et accès** : prix unique 19,99 EUR pour 30 jours sans renouvellement, formatage français, refus des montants non entiers ; calcul des droits (aucun accès sans achat, en attente, actif avec jours restants, expiration exacte sans renouvellement, annulation après remboursement, suspension prioritaire, rachat enchaîné sans perte de jour).
+- **Offre et accès** : prix unique 19,99 EUR pour 30 jours sans renouvellement, formatage français, refus des montants non entiers ; estimation des frais par vente (offres Beacons, cartes standard et premium de l’EEE), chaque frais daté par rapport à sa page officielle ; calcul des droits (aucun accès sans achat, en attente, actif avec jours restants, expiration exacte sans renouvellement, annulation après remboursement, suspension prioritaire, rachat enchaîné sans perte de jour).
 - **Paiements** (base réelle) : activation de 30 jours pour un acheteur vérifié au bon prix, figement des conditions de l’offre sur le paiement, rachat empilé, refus si montant ou devise diffèrent, paiement en attente ou échoué sans effet, doublon ignoré, attente de la confirmation de l’adresse puis activation automatique, confirmation d’identité par un administrateur avec note, commande sans compte conservée, retrait après remboursement, suspension et rétablissement, expiration après 30 jours, import Beacons idempotent.
 - **Données** : fiches privées réellement privées, score recalculé à chaque donnée, refus de mélanger démonstration et réel, import CSV ligne par ligne avec rejets expliqués, alertes de score, liste de suivi (ordre, commentaires, historique), analyse sans IA séparant faits, estimations, hypothèses et recommandations.
 - **Score et tendances** : seuils de 8 relevés et 28 jours, hausse, baisse, stabilité, émergence depuis une base faible, points invalides et doublons, critères bornés, plafond à 50, déterminisme, pénalités de risque, offres de plus de 180 jours ignorées.
@@ -94,6 +94,16 @@ Aucune alerte haute ou critique.
 
 À l’installation (`npm ci`), npm signale aussi qu’ESLint 9 n’est plus maintenu : le projet utilise la 9.39.5, dernière version de la branche 9, alors que la version actuelle est la 10.16.0. C’est un outil de développement, absent du build de production. Montée de version à prévoir après avoir vérifié que `eslint-config-next` la prend en charge.
 
+## Sources externes vérifiées en réel (5 décembre 2026)
+
+Après autorisation de ces hôtes dans l’environnement de développement :
+
+- **Wikimedia, par le connecteur de l’application** (`collectWikipediaPageviews`, cache PostgreSQL compris), article `fr:Trottinette électrique` : réponse HTTP 200 en 444 ms, 18 moyennes hebdomadaires du 7 août au 4 décembre 2026 (dernière valeur : 30,3 consultations par jour). Le second appel est servi par le cache en 2 ms, avec un résultat identique. Un article absent reçoit une vraie réponse 404, traduite en « Article introuvable sur Wikipédia ou sans consultations. ».
+- Lors d’un premier essai de trois appels rapprochés, le premier a pris 20,6 s et le troisième a fini en erreur « Réponse HTTP 429 » (trop de requêtes) après les nouvelles tentatives prévues ; l’essai suivant, 30 s plus tard, a répondu normalement. L’essai envoyait un nom de client générique sans contact : en production, Wikimedia demande un User-Agent avec un contact réel (`CONNECTOR_CONTACT_URL`, ou à défaut `APP_URL/contact`).
+- **Proxy sortant** : le `fetch` de Node ignore `HTTPS_PROXY` par défaut ; le premier appel a donc échoué avec « Service injoignable » dans cet environnement à proxy obligatoire. Avec `NODE_USE_ENV_PROXY=1` (Node 22.23), il passe. Noté dans le guide de déploiement.
+- **Frais** : commission Beacons (article officiel « Beacons Pricing Plans », modifié le 17 novembre 2026 : 9 % avec les offres Free et Creator, 0 % avec Creator Plus à 30 $ par mois) et tarifs Stripe France (1,5 % + 0,25 € carte standard de l’EEE, 3,15 % + 0,25 € carte internationale) conformes à `config/fees.ts`. Ajouté : carte premium de l’EEE, 2,8 % + 0,25 €. Reste à confirmer par le propriétaire pour son compte.
+- **Webhook Beacons** : la demande publique de déclencheur après achat (Zapier, webhooks par produit) est toujours au statut « open » (41 votes, 21 commentaires). L’activation reste donc manuelle ou assistée.
+
 ## Base de données injoignable
 
 Serveur de production lancé avec une base inaccessible :
@@ -123,7 +133,7 @@ Défauts trouvés par les vérifications, corrigés, puis vérifiés à nouveau.
 ## Limites connues
 
 - **Navigateurs** : les tests tournent sur Chromium uniquement ; l’affichage « iPhone » est une émulation dans Chromium. Safari (WebKit) et Firefox ne sont pas testés.
-- **Connecteurs** : Wikipédia et eBay sont testés avec des réponses simulées. Aucun appel réel n’a été fait depuis cet environnement (réseau restreint, pas de clés eBay).
+- **Connecteurs** : Wikipédia est vérifié sur la vraie API (voir plus haut) ; les tests automatiques utilisent des réponses simulées. eBay n’a jamais été appelé pour de vrai : pas de clés eBay.
 - **E-mails** : écrits dans des fichiers pendant les tests ; aucun envoi SMTP réel.
 - **Paiement** : aucun achat Beacons réel ; Beacons n’a pas de webhook de vente, l’accès s’ouvre après vérification et enregistrement de la commande par l’administrateur (ou par import).
 - **IA générative** : testée avec des réponses simulées ; aucune clé utilisée.

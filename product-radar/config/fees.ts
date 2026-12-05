@@ -1,10 +1,12 @@
 /**
  * Fee assumptions used to estimate what the seller keeps from one sale.
  *
- * These figures come from public pages found on 2026-12-05. They could not be
- * opened directly from the build environment (network restricted), so each one
- * is flagged `verified: false` until the owner checks it on the official page.
- * They are estimates for planning only, never shown to buyers.
+ * Each figure was read on its official page on the date in `checkedOn`
+ * (Beacons article "Beacons Pricing Plans", edited 2026-11-17; Stripe France
+ * pricing page). Prices change and an account can have its own terms, so each
+ * one stays `confirmedByOwner: false` until the owner confirms it applies to
+ * their account (Beacons plan, payment setup). They are estimates for planning
+ * only, never shown to buyers.
  */
 
 export type FeeAssumption = {
@@ -14,7 +16,10 @@ export type FeeAssumption = {
   /** Fixed part in cents, charged per successful payment. */
   fixedCents: number;
   source: string;
-  verified: boolean;
+  /** Day the figure was read on the official source page (YYYY-MM-DD). */
+  checkedOn: string;
+  /** True only once the owner has confirmed the figure applies to their own account. */
+  confirmedByOwner: boolean;
 };
 
 export const BEACONS_PLAN_FEES: Record<string, FeeAssumption> = {
@@ -23,21 +28,24 @@ export const BEACONS_PLAN_FEES: Record<string, FeeAssumption> = {
     rate: 0.09,
     fixedCents: 0,
     source: "https://help.beacons.ai/en/articles/4695681",
-    verified: false,
+    checkedOn: "2026-12-05",
+    confirmedByOwner: false,
   },
   creator: {
     label: "Beacons Creator",
     rate: 0.09,
     fixedCents: 0,
     source: "https://help.beacons.ai/en/articles/4695681",
-    verified: false,
+    checkedOn: "2026-12-05",
+    confirmedByOwner: false,
   },
   creator_plus: {
     label: "Beacons Creator Plus",
     rate: 0,
     fixedCents: 0,
     source: "https://help.beacons.ai/en/articles/4695681",
-    verified: false,
+    checkedOn: "2026-12-05",
+    confirmedByOwner: false,
   },
 };
 
@@ -47,14 +55,24 @@ export const PROCESSOR_FEES: Record<string, FeeAssumption> = {
     rate: 0.015,
     fixedCents: 25,
     source: "https://stripe.com/fr/pricing",
-    verified: false,
+    checkedOn: "2026-12-05",
+    confirmedByOwner: false,
+  },
+  stripe_eea_premium: {
+    label: "Stripe, carte premium émise dans l'EEE",
+    rate: 0.028,
+    fixedCents: 25,
+    source: "https://stripe.com/fr/pricing",
+    checkedOn: "2026-12-05",
+    confirmedByOwner: false,
   },
   stripe_international: {
-    label: "Stripe, carte émise hors EEE",
+    label: "Stripe, carte internationale (hors EEE et Royaume-Uni), sans conversion de devises (+2 % sinon)",
     rate: 0.0315,
     fixedCents: 25,
     source: "https://stripe.com/fr/pricing",
-    verified: false,
+    checkedOn: "2026-12-05",
+    confirmedByOwner: false,
   },
 };
 

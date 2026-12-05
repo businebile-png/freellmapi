@@ -15,14 +15,14 @@ Le logiciel lui-même ne présente **aucun défaut critique ouvert** : tous les 
 | Phase | Score | Constat principal |
 | --- | --- | --- |
 | 1. Pages | 90 / 100 | 39 pages et 9 routes d’API construites ; 108 adresses parcourues sans erreur ; codes 404 corrects ; pages légales encore en brouillon (attendu) |
-| 2. Fonctions | 85 / 100 | Tous les modules fonctionnent et sont testés ; connecteurs réels et IA générative testés seulement avec des réponses simulées |
+| 2. Fonctions | 85 / 100 | Tous les modules fonctionnent et sont testés ; connecteur Wikipédia vérifié sur la vraie API ; eBay et IA générative testés seulement avec des réponses simulées |
 | 3. Scénarios Premium | 95 / 100 | Activation, cumul, expiration, rachat, remboursement, suspension, cas limites : tous testés |
 | 4. Paiement en environnement de test | 70 / 100 | Logique interne entièrement testée ; achat Beacons réel impossible à tester tant que le produit et le moyen de paiement ne sont pas configurés |
 | 5. Sécurité | 85 / 100 | Droits vérifiés côté serveur, isolation entre clients, protection contre les requêtes d’un autre site, cookies, en-têtes ; pas de double authentification pour l’administration, pas de test d’intrusion externe |
 | 6. Performances | 85 / 100 | Premier octet de 9 à 46 ms, LCP inférieur à 200 ms, 215 à 250 Ko par page ; mesuré en conteneur seulement |
 | 7. Affichage mobile | 85 / 100 | Défaut majeur trouvé et corrigé (13 pages coupées) ; 0 px hors écran à 390 et 320 px ; émulation Chromium seulement |
 | 8. Fiabilité | 75 / 100 | Nouvelles tentatives, transactions, imports idempotents, refus par défaut si la base tombe ; pas encore de surveillance ni de sauvegardes (non déployé) |
-| 9. Tests automatisés | 85 / 100 | 71 tests Vitest et 48 tests de bout en bout, tous verts ; Chromium seulement ; aucune intégration continue ne lance ces tests (celle du dépôt couvre seulement le projet parent) |
+| 9. Tests automatisés | 85 / 100 | 72 tests Vitest et 48 tests de bout en bout, tous verts ; Chromium seulement ; aucune intégration continue ne lance ces tests (celle du dépôt couvre seulement le projet parent) |
 | 10. Corrections et historique | 95 / 100 | 10 défauts corrigés, chacun tracé (commit, cause, vérification) |
 | 11. Parcours simulé de 30 jours | 95 / 100 | Joué de bout en bout sur le build de production avec avance du temps simulée |
 | 12. Préparation au lancement | 30 / 100 | Non déployé, pas d’e-mails réels, identité légale incomplète, textes légaux non relus, vente Beacons non configurée |
@@ -42,7 +42,7 @@ Le logiciel lui-même ne présente **aucun défaut critique ouvert** : tous les 
 
 - Découverte, fiches, favoris, suivi (ordre, notes, historique), alertes, comparateur (2 à 5 produits, conclusion sans prévision de ventes), analyste (faits, estimations, hypothèses, recommandations, aucun chiffre non sourcé), exports PDF et CSV, import CSV ligne par ligne, sources documentées : testés.
 - Score Radar et tendances : règles déterministes testées et documentées ([SCORING.md](SCORING.md)).
-- Limites : connecteurs Wikipédia et eBay jamais appelés pour de vrai depuis cet environnement ; mode IA génératif testé seulement avec des réponses simulées (aucune clé utilisée).
+- Limites : connecteur eBay jamais appelé pour de vrai (pas de clés) ; Wikipédia vérifié sur la vraie API le 5 décembre 2026 (voir le rapport qualité) ; mode IA génératif testé seulement avec des réponses simulées (aucune clé utilisée).
 
 ### 3. Scénarios Premium
 
@@ -101,7 +101,7 @@ Points ouverts :
 
 ### 9. Tests automatisés
 
-- 71 tests Vitest et 48 tests Playwright, tous verts, sur le build de production autonome avec une base recréée à chaque exécution.
+- 72 tests Vitest et 48 tests Playwright, tous verts, sur le build de production autonome avec une base recréée à chaque exécution.
 - Contrôles d’accessibilité (axe-core), d’affichage mobile, de liens et de sécurité inclus dans la suite.
 - Points ouverts : Chromium seulement ; aucune intégration continue ne lance ces tests à chaque modification. Le fichier `.github/workflows/ci.yml` du dépôt teste uniquement les espaces de travail du projet parent (`shared`, `server`, `client`, `cli`), pas `product-radar`.
 
@@ -149,7 +149,7 @@ Voir les points bloquants ci-dessous.
 2. Intégration continue : lancer les tests à chaque modification.
 3. Double authentification pour les comptes administrateur.
 4. Tests sur Safari (WebKit), Firefox et de vrais téléphones.
-5. Essai réel des connecteurs Wikimedia et eBay : réseau autorisé, clés eBay.
+5. Essai réel du connecteur eBay : clés eBay nécessaires (Wikimedia vérifié le 5 décembre 2026).
 6. Décision sur le mode IA génératif : clé et budget.
 7. Mise à jour de `drizzle-kit` quand il ne dépendra plus de l’ancien esbuild.
 

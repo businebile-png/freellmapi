@@ -75,6 +75,11 @@ Programmez ces appels HTTPS avec l’en-tête `Authorization: Bearer <CRON_SECRE
 
 Chaque exécution est enregistrée (avec ses nouvelles tentatives en cas d’échec) dans Administration, Automatisations, où l’on peut aussi la relancer. Une réponse 500 signale un échec après toutes les tentatives.
 
+Connecteurs externes :
+
+- Wikimedia demande un en-tête User-Agent avec un contact réel. Renseignez `CONNECTOR_CONTACT_URL` (sinon l’application indique `APP_URL/contact`).
+- Si l’hébergement impose un proxy sortant, définissez `NODE_USE_ENV_PROXY=1` : sans cela, le `fetch` de Node ignore `HTTPS_PROXY` et les connecteurs échouent avec « Service injoignable ». Constaté et vérifié avec Node 22.23.
+
 ## Sécurité en production
 
 - HTTPS obligatoire. L’en-tête HSTS est envoyé (2 ans, sous-domaines inclus) : ne l’activez sur votre domaine que si tous ses sous-domaines sont en HTTPS.

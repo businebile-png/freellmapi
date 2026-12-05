@@ -52,10 +52,18 @@ describe("fee estimates", () => {
     expect(sale.netCents).toBe(1944);
   });
 
-  it("flags every fee assumption as unverified until checked by the owner", () => {
+  it("computes the Free plan estimate with a premium EEA card", () => {
+    const sale = estimateSale(1999, BEACONS_PLAN_FEES.free, PROCESSOR_FEES.stripe_eea_premium);
+    // 2,8 % of 19,99 = 0,55972 -> 0,56 + 0,25
+    expect(sale.processorFeeCents).toBe(81);
+    expect(sale.netCents).toBe(1738);
+  });
+
+  it("dates every fee against its official page and leaves owner confirmation pending", () => {
     for (const fee of [...Object.values(BEACONS_PLAN_FEES), ...Object.values(PROCESSOR_FEES)]) {
-      expect(fee.verified).toBe(false);
-      expect(fee.source).toMatch(/^https:\/\//);
+      expect(fee.source).toMatch(/^https:\/\/(help\.beacons\.ai|stripe\.com)\//);
+      expect(fee.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(fee.confirmedByOwner).toBe(false);
     }
   });
 });

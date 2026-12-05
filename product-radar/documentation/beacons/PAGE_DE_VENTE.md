@@ -113,11 +113,15 @@ Captures d’écran réelles de l’application, prises sur le build de producti
 
 ## Estimation des frais pour une vente
 
-Hypothèses non vérifiées sur les pages officielles (voir `config/fees.ts`) : commission Beacons selon l’offre, frais Stripe carte standard EEE 1,5 % + 0,25 €.
+Chiffres relus sur les pages officielles le 5 décembre 2026 (voir `config/fees.ts`) : commission Beacons selon l’offre (article « Beacons Pricing Plans », modifié le 17 novembre 2026) et tarifs Stripe France. À confirmer pour votre compte : votre offre Beacons et les frais de paiement réellement appliqués à vos ventes.
 
-| Offre Beacons | Prix payé | Commission Beacons | Frais de paiement | Net estimé |
-| --- | --- | --- | --- | --- |
-| Gratuite (9 %) | 19,99 € | 1,80 € | 0,55 € | 17,64 € |
-| Creator Plus (0 %) | 19,99 € | 0,00 € | 0,55 € | 19,44 € |
+| Offre Beacons | Carte de l’acheteur | Prix payé | Commission Beacons | Frais de paiement | Net estimé |
+| --- | --- | --- | --- | --- | --- |
+| Gratuite (9 %) | standard EEE | 19,99 € | 1,80 € | 0,55 € | 17,64 € |
+| Gratuite (9 %) | premium EEE | 19,99 € | 1,80 € | 0,81 € | 17,38 € |
+| Creator Plus (0 %) | standard EEE | 19,99 € | 0,00 € | 0,55 € | 19,44 € |
+| Creator Plus (0 %) | premium EEE | 19,99 € | 0,00 € | 0,81 € | 19,18 € |
 
-L’offre Creator Plus est payante chaque mois : elle n’est intéressante qu’au-delà d’un certain volume de ventes, et sa souscription demande votre accord.
+Frais Stripe : carte standard de l’EEE 1,5 % + 0,25 €, carte premium de l’EEE 2,8 % + 0,25 €, carte internationale 3,15 % + 0,25 € (plus 2 % en cas de conversion de devises).
+
+L’offre Creator Plus coûte 30 $ par mois ou 300 $ par an (tarif officiel, en dollars) : elle supprime la commission de 9 %, soit 1,80 € par vente. C’est une dépense récurrente : sa souscription demande votre accord.
