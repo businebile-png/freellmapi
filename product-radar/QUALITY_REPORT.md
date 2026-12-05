@@ -115,8 +115,8 @@ Défauts trouvés par les vérifications, corrigés, puis vérifiés à nouveau.
 | `892776d` | Description de la tâche de nettoyage incomplète (ne disait pas que le journal et les messages de plus de 12 mois sont supprimés) | rédaction de la documentation | description corrigée | relecture du code |
 | `dd26986` | **13 pages sur 35 coupées sur téléphone** (fiche produit, comparateur, abonnement, compte, administration…), masqué par `overflow-x: clip` sur `body` | revue des captures d’écran | une colonne réductible par défaut pour toutes les grilles, `clip` retiré | nouveau test responsive : échoue sur l’ancienne feuille de style, réussit sur la nouvelle |
 | `dd26986` | Liens distingués par la couleur seule (WCAG 1.4.1) sur /connexion et /inscription | axe-core | liens de couleur « lien » toujours soulignés | axe : 0 violation |
-| ce commit | Clés React construites sur le texte dans l’analyste (risque de doublon) | revue du code | clés uniques avec l’index | tests verts |
-| ce commit | Le journal d’audit proposait un lien « Compte » vers des comptes supprimés (page 404) | parcours automatique des liens | lien affiché seulement si le compte existe, sinon « Compte supprimé » | parcours vert ; vérification ajoutée au test de suppression de compte |
+| `7e09d30` | Clés React construites sur le texte dans l’analyste (risque de doublon) | revue du code | clés uniques avec l’index | tests verts |
+| `7e09d30` | Le journal d’audit proposait un lien « Compte » vers des comptes supprimés (page 404) | parcours automatique des liens | lien affiché seulement si le compte existe, sinon « Compte supprimé » | parcours vert ; vérification ajoutée au test de suppression de compte |
 
 ## Limites connues
 
