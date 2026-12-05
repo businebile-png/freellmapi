@@ -251,6 +251,7 @@ export function csvSafeCell(value: unknown): string {
   return /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
 }
 
+/** Semicolon-separated, as French spreadsheet software expects. */
 export function toCsv(headers: string[], rows: unknown[][]): string {
-  return Papa.unparse({ fields: headers, data: rows.map((r) => r.map(csvSafeCell)) }, { quotes: true, newline: "\r\n" });
+  return Papa.unparse({ fields: headers, data: rows.map((r) => r.map(csvSafeCell)) }, { quotes: true, delimiter: ";", newline: "\r\n" });
 }

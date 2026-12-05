@@ -10,7 +10,7 @@
  * - the amount and currency must match the offer frozen in the payment;
  * - every change writes a subscription event and an audit entry.
  */
-import { and, eq, inArray, isNull, lte, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { OFFER } from "@/config/offer";
 import { db, type Executor, type Transaction } from "@/database/client";
@@ -458,4 +458,40 @@ export async function onEmailVerified(verified: { id: string; email: string }): 
       ),
     );
   for (const payment of waiting) await tryActivatePayment(payment.id, { actor: null });
+}
+
+/**
+ * What a customer sees about their own access: payments attached to the
+ * account, access periods and status changes. Internal notes are left out.
+ */
+export async function accountBillingView(userId: string) {
+  const [paymentRows, grantRows, eventRows] = await Promise.all([
+    db
+      .select({
+        id: payments.id,
+        provider: payments.provider,
+        providerOrderId: payments.providerOrderId,
+        amountCents: payments.amountCents,
+        currency: payments.currency,
+        status: payments.status,
+        reviewStatus: payments.reviewStatus,
+        reviewReason: payments.reviewReason,
+        purchasedAt: payments.purchasedAt,
+      })
+      .from(payments)
+      .where(eq(payments.userId, userId))
+      .orderBy(desc(payments.purchasedAt)),
+    db
+      .select({ id: accessGrants.id, paymentId: accessGrants.paymentId, startsAt: accessGrants.startsAt, endsAt: accessGrants.endsAt, revokedAt: accessGrants.revokedAt })
+      .from(accessGrants)
+      .where(eq(accessGrants.userId, userId))
+      .orderBy(desc(accessGrants.startsAt)),
+    db
+      .select({ id: subscriptionEvents.id, kind: subscriptionEvents.kind, fromStatus: subscriptionEvents.fromStatus, toStatus: subscriptionEvents.toStatus, createdAt: subscriptionEvents.createdAt })
+      .from(subscriptionEvents)
+      .where(eq(subscriptionEvents.userId, userId))
+      .orderBy(desc(subscriptionEvents.createdAt))
+      .limit(30),
+  ]);
+  return { payments: paymentRows, grants: grantRows, events: eventRows };
 }

@@ -69,7 +69,7 @@ export const FEATURES: Feature[] = [
   {
     title: "Tableau de bord personnalisé",
     description:
-      "Vos produits suivis, vos alertes récentes et vos dernières analyses sur un seul écran.",
+      "Vos meilleurs scores, vos alertes récentes et vos dernières consultations sur un seul écran.",
   },
 ];
 

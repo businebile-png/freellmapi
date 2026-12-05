@@ -32,6 +32,8 @@ function createAuth() {
       schema: { user, session, account, verification, rateLimit },
     }),
     user: {
+      // Account deletion (GDPR); the password is required to confirm.
+      deleteUser: { enabled: true },
       additionalFields: {
         role: { type: "string", required: false, defaultValue: "user", input: false },
       },

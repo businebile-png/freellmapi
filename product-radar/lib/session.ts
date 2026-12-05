@@ -14,6 +14,9 @@ import { getEntitlement } from "@/services/billing/billing-service";
 
 export const getCurrentSession = cache(async () => getAuth().api.getSession({ headers: await headers() }));
 
+/** Entitlement read once per request (layout and page share it). */
+export const entitlementFor = cache((userId: string) => getEntitlement(userId));
+
 export function roleOf(user: Pick<SessionUser, "role">): UserRole {
   return user.role === "admin" || user.role === "support" ? user.role : "user";
 }
@@ -39,9 +42,19 @@ export type PremiumContext = { user: SessionUser; entitlement: Entitlement | nul
 export async function requirePremium(next = "/app"): Promise<PremiumContext> {
   const user = await requireUser(next);
   if (isStaff(user)) return { user, entitlement: null, staff: true };
-  const entitlement = await getEntitlement(user.id);
+  const entitlement = await entitlementFor(user.id);
   if (!entitlement.premium) redirect("/app/abonnement?acces=premium");
   return { user, entitlement, staff: false };
+}
+
+export type AccessContext = { user: SessionUser; staff: boolean; premium: boolean; entitlement: Entitlement | null };
+
+/** Signed-in pages that adapt to the access level instead of redirecting. */
+export async function getAccessContext(next = "/app"): Promise<AccessContext> {
+  const user = await requireUser(next);
+  if (isStaff(user)) return { user, staff: true, premium: true, entitlement: null };
+  const entitlement = await entitlementFor(user.id);
+  return { user, staff: false, premium: entitlement.premium, entitlement };
 }
 
 /** Route handler variant: returns a JSON error response instead of redirecting. */

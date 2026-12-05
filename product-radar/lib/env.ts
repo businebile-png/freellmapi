@@ -40,6 +40,21 @@ const schema = z.object({
   SUPPORT_EMAIL: optionalText,
   /** Contact shown in the User-Agent of public API requests. */
   CONNECTOR_CONTACT_URL: optionalText,
+  /** Public Beacons product page; the "buy" buttons stay hidden until it is set. */
+  BEACONS_PRODUCT_URL: optionalText.pipe(z.url().startsWith("https://").optional()),
+  /** Activation delay announced to buyers, e.g. "sous 24 heures ouvrées". */
+  ACTIVATION_DELAY_TEXT: optionalText,
+  /** Legal notices (publisher identity, host, mediator): set by the owner, never committed. */
+  LEGAL_PUBLISHER_NAME: optionalText,
+  LEGAL_PUBLISHER_STATUS: optionalText,
+  LEGAL_PUBLISHER_ADDRESS: optionalText,
+  LEGAL_SIRET: optionalText,
+  LEGAL_DIRECTOR: optionalText,
+  LEGAL_VAT_MENTION: optionalText,
+  LEGAL_MEDIATOR_NAME: optionalText,
+  LEGAL_MEDIATOR_URL: optionalText,
+  LEGAL_HOST_NAME: optionalText,
+  LEGAL_HOST_ADDRESS: optionalText,
 });
 
 export type ServerEnv = z.infer<typeof schema>;
@@ -67,4 +82,14 @@ export const isProduction = () => env().NODE_ENV === "production";
 export function aiGenerativeConfig(): { apiKey: string; model: string } | null {
   const { ANTHROPIC_API_KEY, AI_MODEL } = env();
   return ANTHROPIC_API_KEY && AI_MODEL ? { apiKey: ANTHROPIC_API_KEY, model: AI_MODEL } : null;
+}
+
+/** Purchase link, only when the owner has published the Beacons product. */
+export function purchaseUrl(): string | null {
+  return env().BEACONS_PRODUCT_URL ?? null;
+}
+
+/** Announced activation delay; without a decision, no duration is promised. */
+export function activationDelayText(): string {
+  return env().ACTIVATION_DELAY_TEXT ?? "dès que la commande a été vérifiée";
 }

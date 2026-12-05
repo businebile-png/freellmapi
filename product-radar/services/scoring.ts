@@ -4,14 +4,14 @@
  * connector refresh, deletion) and by the scheduled job for freshness.
  */
 import { createHash } from "node:crypto";
-import { asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray } from "drizzle-orm";
 import { db } from "@/database/client";
-import { products, scoreSnapshots, type MetricKind } from "@/database/schema";
+import { productMetrics, products, scoreSnapshots, type MetricKind } from "@/database/schema";
 import type { ProductDossier, SeriesSummary } from "@/features/analyst/analysis";
-import { computeRadarScore, SCORE_VERSION, type ScoreInput, type ScoreResult } from "@/features/scoring/radar-score";
+import { computeRadarScore, SCORE_VERSION, TREND_METRICS, type ScoreInput, type ScoreResult } from "@/features/scoring/radar-score";
 import type { Point } from "@/features/trends/trend";
 import { isoDay } from "@/lib/format";
-import { getProductMetrics, getProductOffers, latestPriceOf } from "@/services/catalog";
+import { getProductMetrics, getProductOffers, latestPriceOf, listProducts, type DataMode } from "@/services/catalog";
 import { evaluateScoreAlerts } from "@/services/alerts";
 
 export type ScoreSnapshot = typeof scoreSnapshots.$inferSelect;
@@ -186,4 +186,53 @@ export async function buildDossier(productId: string, now = new Date()): Promise
     series,
     today,
   };
+}
+
+/**
+ * Trend radar: every visible product with its trend details and the series
+ * used for the trend (same choice as the score: priority metric, then the
+ * source with the most points), loaded in two queries.
+ */
+export async function trendOverview(userId: string, mode: DataMode, now = new Date()) {
+  const { rows } = await listProducts(userId, { mode, limit: 200 });
+  const ids = rows.map((r) => r.id);
+  if (ids.length === 0) return [];
+  const since = isoDay(new Date(now.getTime() - 200 * 86_400_000));
+  const [snapshots, points] = await Promise.all([
+    db
+      .selectDistinctOn([scoreSnapshots.productId], { productId: scoreSnapshots.productId, breakdown: scoreSnapshots.breakdown })
+      .from(scoreSnapshots)
+      .where(inArray(scoreSnapshots.productId, ids))
+      .orderBy(scoreSnapshots.productId, desc(scoreSnapshots.computedAt)),
+    db
+      .select({ productId: productMetrics.productId, metric: productMetrics.metric, sourceId: productMetrics.sourceId, date: productMetrics.observedOn, value: productMetrics.value })
+      .from(productMetrics)
+      .where(
+        and(
+          inArray(productMetrics.productId, ids),
+          inArray(productMetrics.metric, TREND_METRICS),
+          eq(productMetrics.isDemo, mode === "demo"),
+          gte(productMetrics.observedOn, since),
+        ),
+      )
+      .orderBy(asc(productMetrics.observedOn)),
+  ]);
+  const trendBy = new Map(snapshots.map((s) => [s.productId, (s.breakdown as ScoreResult).trend]));
+  const grouped = new Map<string, Map<MetricKind, Map<string, Point[]>>>();
+  for (const p of points) {
+    const byMetric = grouped.get(p.productId) ?? new Map<MetricKind, Map<string, Point[]>>();
+    const bySource = byMetric.get(p.metric) ?? new Map<string, Point[]>();
+    const list = bySource.get(p.sourceId) ?? [];
+    list.push({ date: p.date, value: p.value });
+    bySource.set(p.sourceId, list);
+    byMetric.set(p.metric, bySource);
+    grouped.set(p.productId, byMetric);
+  }
+  return rows.map((r) => {
+    const byMetric = grouped.get(r.id);
+    const metric = byMetric ? (TREND_METRICS.find((m) => byMetric.has(m)) ?? null) : null;
+    const series = metric && byMetric ? [...byMetric.get(metric)!.values()].sort((a, b) => b.length - a.length)[0] : [];
+    const trend = trendBy.get(r.id) ?? null;
+    return { ...r, metric, series, changeRatio: trend?.changeRatio ?? null, reason: trend?.reason ?? null };
+  });
 }

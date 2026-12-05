@@ -5,7 +5,7 @@
  */
 import { and, desc, eq, gt, lt } from "drizzle-orm";
 import { db } from "@/database/client";
-import { apiCache, jobRuns, productViews, session, verification } from "@/database/schema";
+import { apiCache, auditLogs, contactMessages, jobRuns, productViews, session, verification } from "@/database/schema";
 import { audit, type AuditActor } from "@/services/audit";
 import { expireDueSubscriptions } from "@/services/billing/billing-service";
 import { refreshAllConnectors } from "@/services/connectors";
@@ -59,7 +59,19 @@ export async function purgeTechnicalData(now = new Date()) {
     .delete(productViews)
     .where(lt(productViews.viewedAt, new Date(now.getTime() - 180 * 86_400_000)))
     .returning({ id: productViews.id });
-  return { cache: cache.length, rateLimitBuckets: buckets, sessions: sessions.length, verificationTokens: tokens.length, productViews: views.length };
+  // Retention announced in the privacy policy: 12 months for logs and contact messages.
+  const yearAgo = new Date(now.getTime() - 365 * 86_400_000);
+  const logs = await db.delete(auditLogs).where(lt(auditLogs.createdAt, yearAgo)).returning({ id: auditLogs.id });
+  const messages = await db.delete(contactMessages).where(lt(contactMessages.createdAt, yearAgo)).returning({ id: contactMessages.id });
+  return {
+    cache: cache.length,
+    rateLimitBuckets: buckets,
+    sessions: sessions.length,
+    verificationTokens: tokens.length,
+    productViews: views.length,
+    auditLogs: logs.length,
+    contactMessages: messages.length,
+  };
 }
 
 const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));

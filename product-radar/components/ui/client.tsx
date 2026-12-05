@@ -4,13 +4,10 @@ import { useActionState, useEffect, useRef, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { buttonClasses, type ButtonSize, type ButtonVariant } from "./button";
 
-export type ActionResult = {
-  ok: boolean;
-  message: string;
-  fieldErrors?: Record<string, string>;
-};
+export type { ActionResult } from "@/lib/action-result";
+import type { ActionResult } from "@/lib/action-result";
 
-export const INITIAL_ACTION_RESULT: ActionResult = { ok: true, message: "" };
+const INITIAL_ACTION_RESULT: ActionResult = { ok: true, message: "" };
 
 export function SubmitButton({
   children,
