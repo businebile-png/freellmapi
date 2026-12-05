@@ -140,7 +140,7 @@ ${PRODUCT_DISCLAIMER}
 | \`public/brand/og-1200x630.png\` | Aperçu de lien (réseaux sociaux) | 1200 × 630 |
 | \`public/brand/logo-mark.svg\` | Logo | vectoriel |
 
-Les captures d’écran réelles de l’application sont ajoutées dans \`documentation/beacons/captures/\` une fois l’application déployée (aucune maquette ne remplace une capture réelle).
+Captures d’écran réelles de l’application, prises sur le build de production avec les données de démonstration : \`documentation/beacons/captures/\` (contenu et usage dans \`LISEZMOI.md\`). Aucune maquette ne remplace une capture réelle ; à refaire depuis l’application déployée si l’interface change.
 
 ## Estimation des frais pour une vente
 
