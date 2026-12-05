@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:standalone": "next build && node scripts/copy-standalone-assets.mjs",
+    "start:standalone": "node .next/standalone/server.js",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

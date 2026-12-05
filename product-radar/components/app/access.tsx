@@ -11,7 +11,7 @@ export function PremiumNotice({ feature }: { feature: string }) {
       <div>
         <h2 className="text-base font-semibold text-text">{feature} fait partie de l’accès Premium</h2>
         <p className="mt-1 max-w-prose text-sm text-muted">
-          {OFFER_HEADLINE}. {OFFER_PAYMENT_NOTICE} En attendant, les données de démonstration restent consultables pour découvrir l’outil.
+          {OFFER_HEADLINE}. {OFFER_PAYMENT_NOTICE}. En attendant, les données de démonstration restent consultables pour découvrir l’outil.
         </p>
       </div>
       <div className="flex flex-wrap gap-2">

@@ -51,7 +51,7 @@ function reviewTone(status: string): "positive" | "warning" | "danger" | "neutra
 }
 
 /** Actions available for one payment, shown to administrators only. */
-function PaymentActions({ p }: { p: PaymentRow }) {
+function PaymentActions({ p, scope }: { p: PaymentRow; scope: string }) {
   const activated = p.reviewStatus === "activated";
   const canActivate = p.status === "paid" && !activated && p.reviewStatus !== "rejected";
   const canReject = !activated && p.status !== "refunded" && p.reviewStatus !== "rejected";
@@ -67,10 +67,10 @@ function PaymentActions({ p }: { p: PaymentRow }) {
             {p.reviewReason === "email_unverified" ? (
               <Field
                 label="Vérification d’identité"
-                htmlFor={`identity-${p.id}`}
+                htmlFor={`${scope}-identity-${p.id}`}
                 hint="Adresse du compte non confirmée. Décrivez comment vous avez vérifié que le compte appartient à l’acheteur (10 caractères au minimum)."
               >
-                <Textarea id={`identity-${p.id}`} name="identityNote" rows={2} minLength={10} maxLength={500} required />
+                <Textarea id={`${scope}-identity-${p.id}`} name="identityNote" rows={2} minLength={10} maxLength={500} required />
               </Field>
             ) : null}
             <div>
@@ -81,8 +81,8 @@ function PaymentActions({ p }: { p: PaymentRow }) {
         ) : null}
         {canRefund ? (
           <ActionForm action={refundPaymentAction.bind(null, p.id)} className="grid gap-2">
-            <Field label="Remboursement fait dans Beacons" htmlFor={`refund-${p.id}`} hint="Enregistre un remboursement déjà effectué chez Beacons ; ce bouton ne rembourse pas l’argent lui-même.">
-              <Input id={`refund-${p.id}`} name="note" required minLength={3} maxLength={500} placeholder="Référence ou motif" />
+            <Field label="Remboursement fait dans Beacons" htmlFor={`${scope}-refund-${p.id}`} hint="Enregistre un remboursement déjà effectué chez Beacons ; ce bouton ne rembourse pas l’argent lui-même.">
+              <Input id={`${scope}-refund-${p.id}`} name="note" required minLength={3} maxLength={500} placeholder="Référence ou motif" />
             </Field>
             <div>
               <SubmitButton size="sm" variant="danger" pendingLabel="Enregistrement…">Enregistrer le remboursement</SubmitButton>
@@ -91,8 +91,8 @@ function PaymentActions({ p }: { p: PaymentRow }) {
         ) : null}
         {canReject ? (
           <ActionForm action={rejectPaymentAction.bind(null, p.id)} className="grid gap-2">
-            <Field label="Refuser ce paiement" htmlFor={`reject-${p.id}`}>
-              <Input id={`reject-${p.id}`} name="note" required minLength={3} maxLength={500} placeholder="Motif du refus" />
+            <Field label="Refuser ce paiement" htmlFor={`${scope}-reject-${p.id}`}>
+              <Input id={`${scope}-reject-${p.id}`} name="note" required minLength={3} maxLength={500} placeholder="Motif du refus" />
             </Field>
             <div>
               <SubmitButton size="sm" variant="secondary" pendingLabel="Enregistrement…">Refuser</SubmitButton>
@@ -112,7 +112,7 @@ function PaymentActions({ p }: { p: PaymentRow }) {
   );
 }
 
-function PaymentsTable({ rows, admin, label }: { rows: PaymentRow[]; admin: boolean; label: string }) {
+function PaymentsTable({ rows, admin, label, scope }: { rows: PaymentRow[]; admin: boolean; label: string; scope: string }) {
   return (
     <TableWrap label={label}>
       <thead>
@@ -155,7 +155,7 @@ function PaymentsTable({ rows, admin, label }: { rows: PaymentRow[]; admin: bool
             </Td>
             {admin ? (
               <Td>
-                <PaymentActions p={p} />
+                <PaymentActions p={p} scope={scope} />
               </Td>
             ) : null}
           </tr>
@@ -194,7 +194,7 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
               <p className="text-sm text-muted">Aucun paiement à vérifier.</p>
             </CardBody>
           ) : (
-            <PaymentsTable rows={toReview} admin={admin} label="Paiements à vérifier" />
+            <PaymentsTable rows={toReview} admin={admin} label="Paiements à vérifier" scope="revue" />
           )}
         </Card>
 
@@ -255,7 +255,7 @@ export default async function AdminPaymentsPage({ searchParams }: { searchParams
               <EmptyState title="Aucun paiement">{q ? "Aucun paiement ne correspond à cette recherche." : "Aucun paiement enregistré pour ce filtre."}</EmptyState>
             </CardBody>
           ) : (
-            <PaymentsTable rows={rows} admin={admin} label="Tous les paiements" />
+            <PaymentsTable rows={rows} admin={admin} label="Tous les paiements" scope="tous" />
           )}
         </Card>
       </div>

@@ -55,3 +55,8 @@ next-env.d.ts
 
 # OASIS simulation logs (created when the oasis package is imported)
 /log/
+
+# end-to-end test artefacts
+/.e2e/
+/test-results/
+/playwright-report/
