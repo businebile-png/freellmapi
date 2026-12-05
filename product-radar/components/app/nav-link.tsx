@@ -1,8 +1,22 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+
+/**
+ * Fixed-size dot shown while the destination of its link is loading. It is
+ * always rendered and only its opacity changes, so nothing shifts.
+ */
+function PendingHint({ className = "" }: { className?: string }) {
+  const { pending } = useLinkStatus();
+  return (
+    <span
+      aria-hidden="true"
+      className={`size-1.5 shrink-0 rounded-full bg-accent transition-opacity ${pending ? "opacity-100 motion-safe:animate-pulse" : "opacity-0"} ${className}`}
+    />
+  );
+}
 
 /** Navigation link that marks the current section with aria-current. */
 export function NavLink({ href, children, exact = false, badge }: { href: string; children: ReactNode; exact?: boolean; badge?: number }) {
@@ -22,6 +36,7 @@ export function NavLink({ href, children, exact = false, badge }: { href: string
           {badge > 99 ? "99+" : badge}
         </span>
       ) : null}
+      <PendingHint className={badge ? "" : "ml-auto"} />
     </Link>
   );
 }
