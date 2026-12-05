@@ -92,6 +92,8 @@ La fiche produit est la page la plus coûteuse (score, séries, offres, sources,
 
 Aucune alerte haute ou critique.
 
+À l’installation (`npm ci`), npm signale aussi qu’ESLint 9 n’est plus maintenu : le projet utilise la 9.39.5, dernière version de la branche 9, alors que la version actuelle est la 10.16.0. C’est un outil de développement, absent du build de production. Montée de version à prévoir après avoir vérifié que `eslint-config-next` la prend en charge.
+
 ## Base de données injoignable
 
 Serveur de production lancé avec une base inaccessible :
