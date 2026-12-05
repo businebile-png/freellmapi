@@ -39,7 +39,7 @@ export const JOBS: Record<JobKey, { label: string; description: string; schedule
   },
   purge: {
     label: "Nettoyage technique",
-    description: "Supprime le cache d’API expiré, les compteurs de limitation anciens, les sessions et jetons expirés, et l’historique de consultation de plus de 180 jours.",
+    description: "Supprime le cache d’API expiré, les compteurs de limitation anciens, les sessions et jetons expirés, l’historique de consultation de plus de 180 jours, ainsi que le journal d’audit et les messages de contact de plus de 12 mois (durée annoncée dans la politique de confidentialité).",
     schedule: "Chaque jour",
     maxAttempts: 2,
     run: () => purgeTechnicalData(),
