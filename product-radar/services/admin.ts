@@ -4,6 +4,7 @@
  * role checks below are a second barrier.
  */
 import { and, count, desc, eq, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
+import { alias } from "drizzle-orm/pg-core";
 import { z } from "zod";
 import { db } from "@/database/client";
 import {
@@ -143,6 +144,8 @@ export async function listPayments(filters: { review?: PaymentReviewStatus | "to
     .limit(200);
 }
 
+const targetUser = alias(user, "target_user");
+
 export async function listAuditLogs(filters: { action?: string; page?: number }) {
   const pageSize = 100;
   const page = Math.max(1, filters.page ?? 1);
@@ -154,11 +157,14 @@ export async function listAuditLogs(filters: { action?: string; page?: number })
       actorEmail: user.email,
       targetType: auditLogs.targetType,
       targetId: auditLogs.targetId,
+      // A deleted account keeps its log entries, but no longer has a page to link to.
+      targetUserExists: sql<boolean>`${targetUser.id} is not null`,
       metadata: auditLogs.metadata,
       createdAt: auditLogs.createdAt,
     })
     .from(auditLogs)
     .leftJoin(user, eq(user.id, auditLogs.actorId))
+    .leftJoin(targetUser, and(eq(auditLogs.targetType, "user"), eq(targetUser.id, auditLogs.targetId)))
     .where(filters.action ? ilike(auditLogs.action, `${filters.action}%`) : undefined)
     .orderBy(desc(auditLogs.createdAt))
     .limit(pageSize + 1)

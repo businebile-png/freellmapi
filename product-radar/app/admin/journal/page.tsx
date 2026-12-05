@@ -79,8 +79,13 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
                       {log.actorRole ? <p className="text-[13px] text-faint">{ROLE_LABELS[log.actorRole] ?? log.actorRole}</p> : null}
                     </Td>
                     <Td className="text-muted">
-                      {log.targetType === "user" && log.targetId ? (
+                      {log.targetType === "user" && log.targetId && log.targetUserExists ? (
                         <Link href={`/admin/utilisateurs/${log.targetId}`} className="text-link">Compte</Link>
+                      ) : log.targetType === "user" && log.targetId ? (
+                        <>
+                          Compte supprimé
+                          <p className="text-[13px] break-all text-faint">{log.targetId}</p>
+                        </>
                       ) : (
                         <>
                           {log.targetType}

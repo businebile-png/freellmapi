@@ -26,8 +26,8 @@ function AnalysisView({ content }: { content: AnalysisContent }) {
           <p className="text-sm text-muted">Aucune donnée enregistrée pour ce produit.</p>
         ) : (
           <ul className="grid gap-2">
-            {content.facts.map((f) => (
-              <li key={f.text} className="text-sm text-text">
+            {content.facts.map((f, i) => (
+              <li key={`${i}-${f.text}`} className="text-sm text-text">
                 {f.text}
                 <span className="block text-[13px] text-faint">
                   Source : {f.source}, {formatShortDate(f.date)}
@@ -44,8 +44,8 @@ function AnalysisView({ content }: { content: AnalysisContent }) {
           <p className="text-sm text-muted">Pas assez de données pour une estimation.</p>
         ) : (
           <ul className="grid gap-2">
-            {content.estimates.map((e) => (
-              <li key={e.text} className="text-sm text-text">
+            {content.estimates.map((e, i) => (
+              <li key={`${i}-${e.text}`} className="text-sm text-text">
                 {e.text}
                 <span className="block text-[13px] text-faint">Méthode : {e.method}</span>
               </li>
@@ -57,8 +57,8 @@ function AnalysisView({ content }: { content: AnalysisContent }) {
         <h3 className="text-sm font-semibold text-text">Hypothèses</h3>
         <p className="text-[13px] text-faint">Pistes à vérifier, jamais des certitudes.</p>
         <ul className="grid gap-1.5">
-          {content.hypotheses.map((h) => (
-            <li key={h.text} className="text-sm text-text">
+          {content.hypotheses.map((h, i) => (
+            <li key={`${i}-${h.text}`} className="text-sm text-text">
               {h.text}
             </li>
           ))}
@@ -67,8 +67,8 @@ function AnalysisView({ content }: { content: AnalysisContent }) {
       <section className="grid gap-2">
         <h3 className="text-sm font-semibold text-text">Recommandations</h3>
         <ul className="grid gap-2">
-          {content.recommendations.map((r) => (
-            <li key={r.text} className="flex items-start gap-2.5 text-sm text-text">
+          {content.recommendations.map((r, i) => (
+            <li key={`${i}-${r.text}`} className="flex items-start gap-2.5 text-sm text-text">
               <Badge tone={PRIORITY_TONES[r.priority]}>Priorité {r.priority}</Badge>
               <span className="pt-0.5">{r.text}</span>
             </li>
@@ -78,8 +78,8 @@ function AnalysisView({ content }: { content: AnalysisContent }) {
       {content.warnings.length ? (
         <Notice tone="warning" title="Limites de cette analyse">
           <ul className="grid gap-1">
-            {content.warnings.map((w) => (
-              <li key={w}>{w}</li>
+            {content.warnings.map((w, i) => (
+              <li key={`${i}-${w}`}>{w}</li>
             ))}
           </ul>
         </Notice>

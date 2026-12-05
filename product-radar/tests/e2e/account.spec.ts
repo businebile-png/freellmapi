@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { newCustomer, PASSWORD } from "./helpers";
+import { db, newAdmin, newCustomer, PASSWORD } from "./helpers";
 
 test.describe("compte et données personnelles", () => {
   test("export des données personnelles en JSON", async ({ browser }) => {
@@ -28,5 +28,15 @@ test.describe("compte et données personnelles", () => {
     await page.getByRole("button", { name: "Se connecter" }).click();
     await expect(page.getByText(/incorrect/i)).toBeVisible();
     await customer.context.close();
+
+    // The journal keeps the entries of the deleted account, without a link to a page that no longer exists.
+    const { rows } = await db.query<{ target_id: string }>("select target_id from audit_logs where action = 'auth.account_deleted' order by created_at desc limit 1");
+    const deletedId = rows[0].target_id;
+    const admin = await newAdmin(browser);
+    await admin.page.goto("/admin/journal?action=auth.account_deleted");
+    const row = admin.page.getByRole("row").filter({ hasText: deletedId }).first();
+    await expect(row.getByText("Compte supprimé")).toBeVisible();
+    await expect(admin.page.locator(`a[href="/admin/utilisateurs/${deletedId}"]`)).toHaveCount(0);
+    await admin.context.close();
   });
 });
