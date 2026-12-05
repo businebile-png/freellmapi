@@ -80,7 +80,7 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
                     </Td>
                     <Td className="text-muted">
                       {log.targetType === "user" && log.targetId ? (
-                        <Link href={`/admin/utilisateurs/${log.targetId}`} className="text-link hover:underline">Compte</Link>
+                        <Link href={`/admin/utilisateurs/${log.targetId}`} className="text-link">Compte</Link>
                       ) : (
                         <>
                           {log.targetType}

@@ -14,7 +14,7 @@ export default async function NewProductPage() {
         title="Ajouter un produit"
         description="La fiche reste privée. Son score se calcule dès que des relevés ou des offres concurrentes y sont ajoutés."
         actions={
-          <Link href="/app/produits" className="text-sm text-link hover:underline">
+          <Link href="/app/produits" className="text-sm text-link">
             Retour aux produits
           </Link>
         }

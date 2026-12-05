@@ -108,7 +108,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               title={premium ? "Meilleurs scores" : "Meilleurs scores de la démonstration"}
               description="Classement par Score Radar, recalculé à chaque nouvelle donnée."
               actions={
-                <Link href={premium ? "/app/produits" : "/app/produits?donnees=demo"} className="text-sm text-link hover:underline">
+                <Link href={premium ? "/app/produits" : "/app/produits?donnees=demo"} className="text-sm text-link">
                   Tous les produits
                 </Link>
               }
@@ -163,7 +163,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               <CardHeader
                 title="Dernières alertes"
                 actions={
-                  <Link href="/app/alertes" className="text-sm text-link hover:underline">
+                  <Link href="/app/alertes" className="text-sm text-link">
                     Toutes les alertes
                   </Link>
                 }
@@ -189,7 +189,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 <CardHeader
                   title="Consultés récemment"
                   actions={
-                    <Link href="/app/historique" className="text-sm text-link hover:underline">
+                    <Link href="/app/historique" className="text-sm text-link">
                       Historique
                     </Link>
                   }

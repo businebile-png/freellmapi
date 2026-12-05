@@ -1,0 +1,210 @@
+{
+  "measuredAt": "2026-12-05T11:54:53.155Z",
+  "machine": {
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "memoryGB": 15.7,
+    "node": "v22.23.5"
+  },
+  "setup": "Build autonome Next.js (NODE_ENV=production), PostgreSQL local, base e2e avec données de démonstration, Chromium sans limitation réseau ni processeur.",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "ttfbMs": 17,
+      "domContentLoadedMs": 103,
+      "loadMs": 139,
+      "lcpMs": 120,
+      "htmlKB": 11.8,
+      "jsKB": 146.9,
+      "cssKB": 7.6,
+      "totalKB": 217.2,
+      "requests": 24
+    },
+    {
+      "path": "/tarifs",
+      "status": 200,
+      "ttfbMs": 14,
+      "domContentLoadedMs": 97,
+      "loadMs": 134,
+      "lcpMs": 116,
+      "htmlKB": 9.6,
+      "jsKB": 146.9,
+      "cssKB": 7.6,
+      "totalKB": 214.9,
+      "requests": 24
+    },
+    {
+      "path": "/fonctionnalites",
+      "status": 200,
+      "ttfbMs": 13,
+      "domContentLoadedMs": 73,
+      "loadMs": 132,
+      "lcpMs": 152,
+      "htmlKB": 9.9,
+      "jsKB": 146.9,
+      "cssKB": 7.6,
+      "totalKB": 215.2,
+      "requests": 24
+    },
+    {
+      "path": "/faq",
+      "status": 200,
+      "ttfbMs": 9,
+      "domContentLoadedMs": 55,
+      "loadMs": 95,
+      "lcpMs": 116,
+      "htmlKB": 8.8,
+      "jsKB": 146.9,
+      "cssKB": 7.6,
+      "totalKB": 218,
+      "requests": 28
+    },
+    {
+      "path": "/connexion",
+      "status": 200,
+      "ttfbMs": 12,
+      "domContentLoadedMs": 70,
+      "loadMs": 97,
+      "lcpMs": 76,
+      "htmlKB": 5.9,
+      "jsKB": 148.8,
+      "cssKB": 7.6,
+      "totalKB": 216.8,
+      "requests": 27
+    },
+    {
+      "path": "/app",
+      "status": 200,
+      "ttfbMs": 25,
+      "domContentLoadedMs": 112,
+      "loadMs": 160,
+      "lcpMs": 112,
+      "htmlKB": 11.7,
+      "jsKB": 150.1,
+      "cssKB": 7.6,
+      "totalKB": 235.4,
+      "requests": 42
+    },
+    {
+      "path": "/app/produits",
+      "status": 200,
+      "ttfbMs": 28,
+      "domContentLoadedMs": 101,
+      "loadMs": 157,
+      "lcpMs": 172,
+      "htmlKB": 12.3,
+      "jsKB": 150.1,
+      "cssKB": 7.6,
+      "totalKB": 237.5,
+      "requests": 43
+    },
+    {
+      "path": "/app/produits/tapis-de-yoga-en-liege-8dead1",
+      "status": 200,
+      "ttfbMs": 46,
+      "domContentLoadedMs": 169,
+      "loadMs": 193,
+      "lcpMs": 160,
+      "htmlKB": 21.1,
+      "jsKB": 150.1,
+      "cssKB": 7.6,
+      "totalKB": 247.7,
+      "requests": 44
+    },
+    {
+      "path": "/app/tendances",
+      "status": 200,
+      "ttfbMs": 22,
+      "domContentLoadedMs": 96,
+      "loadMs": 136,
+      "lcpMs": 100,
+      "htmlKB": 12.1,
+      "jsKB": 148.8,
+      "cssKB": 7.6,
+      "totalKB": 243.1,
+      "requests": 47
+    },
+    {
+      "path": "/app/comparer?ids=a49104af-4d8c-436f-99c9-4be0349c1ab3,e9ef55eb-2ed5-4201-a753-cebf038e527f,e62bb6da-79d4-4a3c-b076-1a3399998ab0",
+      "status": 200,
+      "ttfbMs": 30,
+      "domContentLoadedMs": 134,
+      "loadMs": 150,
+      "lcpMs": 116,
+      "htmlKB": 15,
+      "jsKB": 150.1,
+      "cssKB": 7.6,
+      "totalKB": 245.8,
+      "requests": 48
+    },
+    {
+      "path": "/app/analyste?produit=tapis-de-yoga-en-liege-8dead1",
+      "status": 200,
+      "ttfbMs": 21,
+      "domContentLoadedMs": 109,
+      "loadMs": 152,
+      "lcpMs": 108,
+      "htmlKB": 13.3,
+      "jsKB": 150.1,
+      "cssKB": 7.6,
+      "totalKB": 238.4,
+      "requests": 43
+    },
+    {
+      "path": "/app/abonnement",
+      "status": 200,
+      "ttfbMs": 44,
+      "domContentLoadedMs": 178,
+      "loadMs": 194,
+      "lcpMs": 164,
+      "htmlKB": 13.9,
+      "jsKB": 150.1,
+      "cssKB": 7.6,
+      "totalKB": 237.5,
+      "requests": 42
+    }
+  ],
+  "loads": [
+    {
+      "path": "/",
+      "requests": 200,
+      "concurrency": 10,
+      "errors": 0,
+      "p50Ms": 91,
+      "p95Ms": 127,
+      "maxMs": 198,
+      "perSecond": 101.4
+    },
+    {
+      "path": "/app/produits",
+      "requests": 200,
+      "concurrency": 10,
+      "errors": 0,
+      "p50Ms": 146,
+      "p95Ms": 228,
+      "maxMs": 238,
+      "perSecond": 63.7
+    },
+    {
+      "path": "/app/produits/tapis-de-yoga-en-liege-8dead1",
+      "requests": 200,
+      "concurrency": 10,
+      "errors": 0,
+      "p50Ms": 264,
+      "p95Ms": 344,
+      "maxMs": 355,
+      "perSecond": 36.2
+    },
+    {
+      "path": "/api/exports/produits",
+      "requests": 50,
+      "concurrency": 5,
+      "errors": 0,
+      "p50Ms": 29,
+      "p95Ms": 83,
+      "maxMs": 85,
+      "perSecond": 145.6
+    }
+  ]
+}

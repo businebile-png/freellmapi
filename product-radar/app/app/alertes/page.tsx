@@ -78,7 +78,7 @@ export default async function AlertsPage() {
                       {a.productSlug ? (
                         <>
                           {", "}
-                          <Link href={`/app/produits/${a.productSlug}`} className="text-link hover:underline">
+                          <Link href={`/app/produits/${a.productSlug}`} className="text-link">
                             ouvrir la fiche
                           </Link>
                         </>

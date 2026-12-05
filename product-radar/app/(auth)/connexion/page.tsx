@@ -28,7 +28,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
       </div>
       <p className="text-sm text-muted">
         Pas encore de compte ?{" "}
-        <Link href="/inscription" className="text-link hover:underline">
+        <Link href="/inscription" className="text-link">
           Créer un compte
         </Link>
       </p>

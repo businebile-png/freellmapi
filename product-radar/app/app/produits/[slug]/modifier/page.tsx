@@ -19,7 +19,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ sl
         title={`Modifier ${product.name}`}
         description="Le score est recalculé après l’enregistrement si les points de vigilance changent."
         actions={
-          <Link href={`/app/produits/${product.slug}`} className="text-sm text-link hover:underline">
+          <Link href={`/app/produits/${product.slug}`} className="text-sm text-link">
             Retour à la fiche
           </Link>
         }

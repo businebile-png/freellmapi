@@ -127,5 +127,5 @@ export function DefinitionList({ items }: { items: { term: string; detail: React
 }
 
 export function TextLink({ className = "", ...props }: ComponentProps<"a">) {
-  return <a className={`text-link underline-offset-[3px] hover:underline ${className}`} {...props} />;
+  return <a className={`text-link ${className}`} {...props} />;
 }

@@ -352,7 +352,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
                     </Td>
                     <Td className="min-w-48">
                       {o.url ? (
-                        <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" className="text-link hover:underline">
+                        <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" className="text-link">
                           {o.title}
                         </a>
                       ) : (
@@ -444,12 +444,12 @@ export default async function ProductPage({ params, searchParams }: Props) {
                       </p>
                       <p className="flex flex-wrap gap-x-3 text-[13px]">
                         {s.url ? (
-                          <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                          <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-link">
                             Site de la source
                           </a>
                         ) : null}
                         {s.termsUrl ? (
-                          <a href={s.termsUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                          <a href={s.termsUrl} target="_blank" rel="noopener noreferrer" className="text-link">
                             Conditions d’utilisation
                           </a>
                         ) : null}

@@ -158,12 +158,12 @@ export default async function SourcesPage() {
                         {s.ownerId === null ? <span className="ml-2 text-[13px] text-faint">catalogue partagé</span> : null}
                         <p className="flex flex-wrap gap-x-3 text-[13px]">
                           {s.url ? (
-                            <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                            <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-link">
                               Site
                             </a>
                           ) : null}
                           {s.termsUrl ? (
-                            <a href={s.termsUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                            <a href={s.termsUrl} target="_blank" rel="noopener noreferrer" className="text-link">
                               Conditions d’utilisation
                             </a>
                           ) : null}
@@ -252,7 +252,7 @@ export default async function SourcesPage() {
                   {c.missingConfiguration ? ` ${c.missingConfiguration}` : ""}
                 </p>
                 {c.source?.lastStatus === "error" && c.source.lastError ? <p className="text-[13px] text-danger">{c.source.lastError}</p> : null}
-                <a href={c.termsUrl} target="_blank" rel="noopener noreferrer" className="text-[13px] text-link hover:underline">
+                <a href={c.termsUrl} target="_blank" rel="noopener noreferrer" className="text-[13px] text-link">
                   Conditions d’utilisation de l’API
                 </a>
               </div>

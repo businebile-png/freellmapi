@@ -61,7 +61,7 @@ export default async function CompetitorsPage({ searchParams }: { searchParams: 
                     <Td className="tabular whitespace-nowrap">{c.lastSeen ? formatShortDate(c.lastSeen) : "Aucun"}</Td>
                     <Td>
                       {c.website ? (
-                        <a href={c.website} target="_blank" rel="noopener noreferrer nofollow" className="text-link hover:underline">
+                        <a href={c.website} target="_blank" rel="noopener noreferrer nofollow" className="text-link">
                           Ouvrir le site
                         </a>
                       ) : (

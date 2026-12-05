@@ -39,9 +39,15 @@
 }
 
 @layer base {
-  html,
-  body {
-    overflow-x: clip;
+  /*
+   * A grid without explicit columns gets one implicit "auto" column, which
+   * grows to the min-content width of its widest child (a table, a long
+   * line) and pushes the page past the screen on phones. Default every grid
+   * to one shrinkable column; any grid-cols-* utility (utilities layer)
+   * still overrides this at every breakpoint.
+   */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   html {
@@ -149,5 +155,14 @@
   .prose-radar strong {
     color: var(--color-text);
     font-weight: 600;
+  }
+  /* Links in the link colour are always underlined: colour alone never marks a link (WCAG 1.4.1). */
+  a.text-link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a.text-link:hover {
+    text-decoration-thickness: 2px;
   }
 }

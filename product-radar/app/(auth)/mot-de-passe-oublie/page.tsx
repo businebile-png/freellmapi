@@ -14,7 +14,7 @@ export default function ForgotPasswordPage() {
         <ForgotPasswordForm />
       </div>
       <p className="text-sm text-muted">
-        <Link href="/connexion" className="text-link hover:underline">
+        <Link href="/connexion" className="text-link">
           Retour à la connexion
         </Link>
       </p>

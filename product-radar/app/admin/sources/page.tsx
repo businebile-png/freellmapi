@@ -63,7 +63,7 @@ export default async function AdminSourcesPage() {
                     )}
                   </Td>
                   <Td>
-                    <a href={c.termsUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-link hover:underline">Conditions de l’API</a>
+                    <a href={c.termsUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-link">Conditions de l’API</a>
                   </Td>
                 </tr>
               ))}

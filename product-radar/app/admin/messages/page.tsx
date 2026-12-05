@@ -56,7 +56,7 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
                         <p className="font-medium text-text">{m.subject}</p>
                         <p className="text-[13px] text-faint">
                           {m.name},{" "}
-                          <a href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`} className="text-link hover:underline">
+                          <a href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`} className="text-link">
                             {m.email}
                           </a>
                           , le {formatDateTime(m.createdAt)}

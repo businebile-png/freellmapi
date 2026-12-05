@@ -21,7 +21,7 @@ export function SignInForm({ next }: { next: string }) {
           </Field>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <SubmitButton pendingLabel="Connexion…">Se connecter</SubmitButton>
-            <Link href="/mot-de-passe-oublie" className="text-sm text-link hover:underline">
+            <Link href="/mot-de-passe-oublie" className="text-sm text-link">
               Mot de passe oublié
             </Link>
           </div>

@@ -101,7 +101,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             </details>
           ))}
         </div>
-        <Link href="/faq" className="mt-4 inline-block text-sm text-link hover:underline">
+        <Link href="/faq" className="mt-4 inline-block text-sm text-link">
           Toutes les questions
         </Link>
       </section>

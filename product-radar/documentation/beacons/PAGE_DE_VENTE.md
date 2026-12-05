@@ -28,7 +28,7 @@ PRODUCT RADAR est un logiciel en ligne destiné aux personnes qui souhaitent ana
 - **Liste de produits favoris** : Gardez de côté les produits que vous voulez étudier.
 - **Alertes et suivi** : Une liste de surveillance avec vos notes, et des alertes dans l’application quand un produit suivi change de prix ou de tendance.
 - **Assistant IA** : Des analyses qui séparent faits vérifiés, estimations, hypothèses et recommandations, sans inventer de chiffres ni de sources.
-- **Tableau de bord personnalisé** : Vos produits suivis, vos alertes récentes et vos dernières analyses sur un seul écran.
+- **Tableau de bord personnalisé** : Vos meilleurs scores, vos alertes récentes et vos dernières consultations sur un seul écran.
 
 ## Comment ça marche
 

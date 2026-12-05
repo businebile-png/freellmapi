@@ -30,7 +30,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
 
   return (
     <>
-      <PageHeader title={account.name} description={account.email} actions={<Link href="/admin/utilisateurs" className="text-sm text-link hover:underline">Tous les comptes</Link>} />
+      <PageHeader title={account.name} description={account.email} actions={<Link href="/admin/utilisateurs" className="text-sm text-link">Tous les comptes</Link>} />
       <div className="grid gap-4">
         {!admin ? <Notice title="Lecture seule">Les changements de rôle et les suspensions sont réservés aux administrateurs.</Notice> : null}
         <div className="grid gap-4 lg:grid-cols-2">

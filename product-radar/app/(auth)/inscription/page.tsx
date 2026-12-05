@@ -21,7 +21,7 @@ export default async function SignUpPage() {
       </div>
       <p className="text-sm text-muted">
         Déjà un compte ?{" "}
-        <Link href="/connexion" className="text-link hover:underline">
+        <Link href="/connexion" className="text-link">
           Se connecter
         </Link>
       </p>

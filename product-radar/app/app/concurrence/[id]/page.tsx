@@ -33,7 +33,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ id:
           <span className="inline-flex flex-wrap items-center gap-2">
             {competitor.isDemo ? <DemoBadge /> : null}
             {competitor.website ? (
-              <a href={competitor.website} target="_blank" rel="noopener noreferrer nofollow" className="text-link hover:underline">
+              <a href={competitor.website} target="_blank" rel="noopener noreferrer nofollow" className="text-link">
                 {competitor.website}
               </a>
             ) : (
@@ -42,7 +42,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ id:
           </span>
         }
         actions={
-          <Link href="/app/concurrence" className="text-sm text-link hover:underline">
+          <Link href="/app/concurrence" className="text-sm text-link">
             Tous les concurrents
           </Link>
         }
@@ -84,7 +84,7 @@ export default async function CompetitorPage({ params }: { params: Promise<{ id:
                     </Td>
                     <Td className="min-w-40">
                       {o.url ? (
-                        <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" className="text-link hover:underline">
+                        <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" className="text-link">
                           {o.title}
                         </a>
                       ) : (
