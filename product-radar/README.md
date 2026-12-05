@@ -32,6 +32,7 @@ Paiement unique — aucun renouvellement automatique.
 | Exports | PDF et CSV (fiche, liste, comparaison, suivi) |
 | Sources | Chaque donnée garde sa source : nom, adresse, type, conditions d’utilisation, fiabilité, dates |
 | Administration | Utilisateurs, rôles, paiements, file de vérification, automatisations, journal d’audit, messages |
+| Thèmes | Sombre ou clair, au choix avec le bouton de l’en-tête ; sans choix, le site suit la préférence de l’appareil |
 
 Les **données de démonstration** sont signalées partout comme telles et ne se mélangent jamais aux données réelles. Un compte gratuit consulte la démonstration en lecture seule ; les données réelles et toutes les actions d’écriture demandent l’accès Premium.
 

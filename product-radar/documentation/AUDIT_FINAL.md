@@ -22,7 +22,7 @@ Le logiciel lui-même ne présente **aucun défaut critique ouvert** : tous les 
 | 6. Performances | 85 / 100 | Premier octet de 9 à 46 ms, LCP inférieur à 200 ms, 215 à 250 Ko par page ; mesuré en conteneur seulement |
 | 7. Affichage mobile | 85 / 100 | Défaut majeur trouvé et corrigé (13 pages coupées) ; 0 px hors écran à 390 et 320 px ; émulation Chromium seulement |
 | 8. Fiabilité | 75 / 100 | Nouvelles tentatives, transactions, imports idempotents, refus par défaut si la base tombe ; pas encore de surveillance ni de sauvegardes (non déployé) |
-| 9. Tests automatisés | 85 / 100 | 72 tests Vitest et 48 tests de bout en bout, tous verts ; Chromium seulement ; aucune intégration continue ne lance ces tests (celle du dépôt couvre seulement le projet parent) |
+| 9. Tests automatisés | 85 / 100 | 78 tests Vitest et 54 tests de bout en bout, tous verts ; Chromium seulement ; aucune intégration continue ne lance ces tests (celle du dépôt couvre seulement le projet parent) |
 | 10. Corrections et historique | 95 / 100 | 10 défauts corrigés, chacun tracé (commit, cause, vérification) |
 | 11. Parcours simulé de 30 jours | 95 / 100 | Joué de bout en bout sur le build de production avec avance du temps simulée |
 | 12. Préparation au lancement | 30 / 100 | Non déployé, pas d’e-mails réels, identité légale incomplète, textes légaux non relus, vente Beacons non configurée |
@@ -101,7 +101,7 @@ Points ouverts :
 
 ### 9. Tests automatisés
 
-- 72 tests Vitest et 48 tests Playwright, tous verts, sur le build de production autonome avec une base recréée à chaque exécution.
+- 78 tests Vitest et 54 tests Playwright, tous verts, sur le build de production autonome avec une base recréée à chaque exécution.
 - Contrôles d’accessibilité (axe-core), d’affichage mobile, de liens et de sécurité inclus dans la suite.
 - Points ouverts : Chromium seulement ; aucune intégration continue ne lance ces tests à chaque modification. Le fichier `.github/workflows/ci.yml` du dépôt teste uniquement les espaces de travail du projet parent (`shared`, `server`, `client`, `cli`), pas `product-radar`.
 

@@ -18,6 +18,8 @@ Captures réelles de l’application (build de production), prises le 5 décembr
 | `08-abonnement-actif.png` | Page Abonnement d’un accès actif : date de fin, aucun renouvellement automatique | Rassurer sur le paiement unique |
 | `09-mobile-fiche-produit.png` | Fiche produit sur téléphone | Affichage mobile |
 
+Les mêmes captures en thème clair sont dans `theme-clair/`. Le thème sombre reste celui de la fiche de vente.
+
 ## Régénérer
 
 Après un changement d’interface, régénérez-les à partir du build de production (base e2e recréée, voir [Installation](../../INSTALLATION.md)) :
@@ -28,4 +30,10 @@ npm run build
 
 ```bash
 npm run tools:captures
+```
+
+Thème clair :
+
+```bash
+CAPTURE_THEME=light npm run tools:captures
 ```

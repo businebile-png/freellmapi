@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { BrandLink } from "@/components/app/brand";
 import { NavLink } from "@/components/app/nav-link";
 import { Badge } from "@/components/ui/display";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { t } from "@/lib/i18n";
 
 const icon = "size-4 shrink-0";
@@ -55,6 +56,7 @@ export function AdminShell({
           <p className="truncate text-sm font-medium text-text">{user.name}</p>
           <p className="truncate text-[13px] text-faint">{user.email}</p>
           <div className="mt-2">{roleBadge}</div>
+          <ThemeToggle variant="row" className="-mx-3 mt-2 w-[calc(100%+1.5rem)]" />
         </div>
       </aside>
 
@@ -73,6 +75,7 @@ export function AdminShell({
               <p className="truncate text-sm text-text">{user.email}</p>
               <div className="mt-2">{roleBadge}</div>
             </div>
+            <ThemeToggle variant="row" className="mt-2" />
           </div>
         </details>
       </header>

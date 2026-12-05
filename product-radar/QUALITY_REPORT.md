@@ -9,11 +9,11 @@ Chaque résultat ci-dessous vient d’une commande réellement exécutée sur le
 | --- | --- | --- |
 | Types | `npx tsc --noEmit` | 0 erreur |
 | Lint | `npx eslint .` | 0 erreur, 0 avertissement |
-| Tests unitaires et d’intégration | `npm test` (PostgreSQL de test) | **72 / 72** réussis, 9 fichiers |
-| Tests de bout en bout | `npm run test:e2e` sur le **build de production autonome** | **48 / 48** réussis, 10 fichiers |
+| Tests unitaires et d’intégration | `npm test` (PostgreSQL de test) | **78 / 78** réussis, 10 fichiers |
+| Tests de bout en bout | `npm run test:e2e` sur le **build de production autonome** | **54 / 54** réussis, 11 fichiers |
 | Build de production | `npm run build` | réussi : 53 entrées (39 pages, 9 routes d’API, robots, sitemap, icône, 2 pages d’erreur) |
-| Accessibilité | axe-core, règles WCAG 2.2 A et AA, 36 pages | 0 violation (2 corrigées pendant l’audit) |
-| Affichage mobile | 36 pages, 2 téléphones (390 et 320 px) | 0 px hors écran (13 pages corrigées pendant l’audit) |
+| Accessibilité | axe-core, règles WCAG 2.2 A et AA, 36 pages dans chacun des deux thèmes (sombre et clair) | 0 violation (2 corrigées pendant l’audit) |
+| Affichage mobile | 36 pages, 2 téléphones (390 et 320 px) et une tablette (768 px) | 0 px hors écran (13 pages corrigées pendant l’audit, en-tête public corrigé sur tablette) |
 | Liens internes | parcours automatique, 108 adresses (12 publiques, 69 dans l’application, 27 dans l’administration) | 0 lien mort, 0 lien factice (1 lien mort corrigé pendant l’audit) |
 | Dépendances | `npm audit` | 4 alertes modérées, outillage de développement uniquement (détail plus bas) |
 | Performances | `npm run tools:perf` | détail plus bas, fichier [`documentation/mesures/performance.json`](documentation/mesures/performance.json) |
@@ -23,7 +23,7 @@ Environnement de mesure : conteneur Linux, 4 processeurs virtuels Intel Xeon 2,3
 
 ## Ce que couvrent les tests
 
-### Vitest (72 tests)
+### Vitest (78 tests)
 
 - **Offre et accès** : prix unique 19,99 EUR pour 30 jours sans renouvellement, formatage français, refus des montants non entiers ; estimation des frais par vente (offres Beacons, cartes standard et premium de l’EEE), chaque frais daté par rapport à sa page officielle ; calcul des droits (aucun accès sans achat, en attente, actif avec jours restants, expiration exacte sans renouvellement, annulation après remboursement, suspension prioritaire, rachat enchaîné sans perte de jour).
 - **Paiements** (base réelle) : activation de 30 jours pour un acheteur vérifié au bon prix, figement des conditions de l’offre sur le paiement, rachat empilé, refus si montant ou devise diffèrent, paiement en attente ou échoué sans effet, doublon ignoré, attente de la confirmation de l’adresse puis activation automatique, confirmation d’identité par un administrateur avec note, commande sans compte conservée, retrait après remboursement, suspension et rétablissement, expiration après 30 jours, import Beacons idempotent.
@@ -33,7 +33,7 @@ Environnement de mesure : conteneur Linux, 4 processeurs virtuels Intel Xeon 2,3
 - **Plateforme** : nouvelles tentatives des automatisations et lien entre tentatives, échec final enregistré, purge du cache, limitation de débit, nouvelles tentatives HTTP temporaires seulement, connecteur Wikipédia (moyennes, article manquant), échecs de connecteur enregistrés sur la source, export PDF et CSV protégé contre les formules.
 - **Fiche Beacons** : produit numérique à paiement unique (jamais un abonnement), mentions de prix, de durée et d’absence de renouvellement, mode « bientôt disponible », liens https uniquement, contrastes.
 
-### Playwright (48 tests, build autonome, base dédiée recréée à chaque exécution)
+### Playwright (54 tests, build autonome, base dédiée recréée à chaque exécution)
 
 | Fichier | Tests | Contenu |
 | --- | --- | --- |
@@ -43,9 +43,12 @@ Environnement de mesure : conteneur Linux, 4 processeurs virtuels Intel Xeon 2,3
 | `billing-edge.spec.ts` | 7 | mauvais montant ou devise, commande en double, achat avant création du compte, adresse non confirmée, API d’import protégée, automatisations protégées, support en lecture seule |
 | `account.spec.ts` | 2 | export des données personnelles, suppression du compte (et journal sans lien vers le compte supprimé) |
 | `security.spec.ts` | 4 | fiche privée d’un autre client invisible (page, modification, PDF, CSV, comparaison), exports refusés sans session, cookie de session HttpOnly SameSite=Lax Secure, modification de compte refusée depuis un autre site (avec contre-épreuve depuis le site) |
-| `accessibility.spec.ts` | 3 | axe-core sur 13 pages publiques, 16 pages Premium, 7 pages d’administration |
-| `responsive.spec.ts` | 3 | aucun contenu hors écran sur 36 pages à 390 et 320 px, menu mobile |
+| `accessibility.spec.ts` | 6 | axe-core sur 13 pages publiques, 16 pages Premium, 7 pages d’administration, en thème sombre puis en thème clair |
+| `responsive.spec.ts` | 3 | aucun contenu hors écran sur 36 pages à 390 et 320 px et sur tablette (768 px), menu mobile |
+| `theme.spec.ts` | 3 | préférence du système suivie sans choix enregistré, bouton du site public, choix gardé par le serveur (pas de flash), bouton dans l’application et dans le menu mobile |
 | `links.spec.ts` | 3 | parcours de tous les liens internes, session intacte après le parcours |
+
+Un test unitaire (`tests/unit/theme.test.ts`) vérifie aussi que chaque couleur du thème sombre existe dans le thème clair, que les deux blocs du thème clair sont identiques, qu’aucune couleur n’est un blanc ou un noir pur, et les contrastes du thème clair (4,5:1 pour le texte, 3:1 pour le contour des champs, dans les deux thèmes).
 
 Outils lancés à la demande (hors suite de tests) : `npm run tools:perf` (mesures) et `npm run tools:captures` (captures d’écran avec données de démonstration).
 
@@ -103,6 +106,15 @@ Après autorisation de ces hôtes dans l’environnement de développement :
 - **Proxy sortant** : le `fetch` de Node ignore `HTTPS_PROXY` par défaut ; le premier appel a donc échoué avec « Service injoignable » dans cet environnement à proxy obligatoire. Avec `NODE_USE_ENV_PROXY=1` (Node 22.23), il passe. Noté dans le guide de déploiement.
 - **Frais** : commission Beacons (article officiel « Beacons Pricing Plans », modifié le 17 novembre 2026 : 9 % avec les offres Free et Creator, 0 % avec Creator Plus à 30 $ par mois) et tarifs Stripe France (1,5 % + 0,25 € carte standard de l’EEE, 3,15 % + 0,25 € carte internationale) conformes à `config/fees.ts`. Ajouté : carte premium de l’EEE, 2,8 % + 0,25 €. Reste à confirmer par le propriétaire pour son compte.
 - **Webhook Beacons** : la demande publique de déclencheur après achat (Zapier, webhooks par produit) est toujours au statut « open » (41 votes, 21 commentaires). L’activation reste donc manuelle ou assistée.
+
+## Contrôle de conception Hallmark (5 décembre 2026)
+
+Le vérificateur de Hallmark (`sloplint.mjs --render`, navigateur réel, largeurs de 375 à 1920 px) a été lancé sur l’accueil, le tarif et la connexion :
+
+- **Corrigé** : à 768 px, l’en-tête public dépassait de l’écran de 42 px (le menu complet s’affichait trop tôt) et « Questions fréquentes » passait sur deux lignes. Le menu complet s’affiche désormais à partir de 1024 px. Le test d’affichage couvre maintenant une tablette, et il échoue sur l’ancienne version.
+- **Corrigé** : le contour des champs de formulaire n’atteignait pas 3:1 de contraste (règle « Floor » de Hallmark) ; nouvelle couleur dédiée dans les deux thèmes.
+- **Fausse alerte, conservée** : « texte sous un autre élément » pour le lien d’évitement « Aller au contenu ». Ce lien est masqué volontairement et n’apparaît, au-dessus de tout, qu’à la navigation au clavier (WCAG 2.4.1).
+- **Non bloquant, conservé** : un lien dans une phrase qui passe à la ligne à 1024 px, et quatre graisses de police au lieu de trois.
 
 ## Base de données injoignable
 

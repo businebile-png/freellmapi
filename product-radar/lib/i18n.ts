@@ -29,6 +29,10 @@ const fr = {
     menu: "Menu",
     main: "Navigation principale",
   },
+  theme: {
+    toLight: "Passer au thème clair",
+    toDark: "Passer au thème sombre",
+  },
   admin: {
     overview: "Vue d’ensemble",
     users: "Utilisateurs",

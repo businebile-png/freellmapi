@@ -1,8 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
 
 const control =
-  "block w-full min-w-0 rounded-md border border-rule bg-page px-3 text-sm text-text placeholder:text-faint " +
-  "hover:border-rule-strong focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 " +
+  "block w-full min-w-0 rounded-md border border-field bg-page px-3 text-sm text-text placeholder:text-faint " +
+  "hover:border-muted focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 " +
   "disabled:opacity-60 aria-[invalid=true]:border-danger";
 
 export function Label({ className = "", ...props }: ComponentProps<"label">) {

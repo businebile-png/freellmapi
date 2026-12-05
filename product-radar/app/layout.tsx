@@ -1,7 +1,13 @@
 import "@fontsource-variable/mona-sans";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { PRODUCT_SUMMARY, PRODUCT_TAGLINE } from "@/content/offer-copy";
+import { parseTheme, THEME_COOKIE, THEME_PAGE_COLOR } from "@/lib/theme";
+
+async function chosenTheme() {
+  return parseTheme((await cookies()).get(THEME_COOKIE)?.value);
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"),
@@ -22,14 +28,23 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0a0f1c",
-  colorScheme: "dark",
-};
+export async function generateViewport(): Promise<Viewport> {
+  const theme = await chosenTheme();
+  if (theme) return { themeColor: THEME_PAGE_COLOR[theme], colorScheme: theme };
+  return {
+    themeColor: [
+      { media: "(prefers-color-scheme: light)", color: THEME_PAGE_COLOR.light },
+      { media: "(prefers-color-scheme: dark)", color: THEME_PAGE_COLOR.dark },
+    ],
+    colorScheme: "dark light",
+  };
+}
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // The stored choice is rendered by the server, so the page never flashes the other theme.
+  const theme = await chosenTheme();
   return (
-    <html lang="fr">
+    <html lang="fr" data-theme={theme ?? undefined}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#contenu"

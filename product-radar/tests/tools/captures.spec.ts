@@ -6,14 +6,16 @@ import { db, newAdmin, recordPayment, signUp, verifyEmail } from "../e2e/helpers
  * Real screenshots of the application for the sales page and documentation.
  * Only demonstration data appears (labelled as such in the interface); the
  * sample accounts are named "Démo" so no screenshot suggests a real customer.
- * Output: documentation/beacons/captures/*.png (device scale factor 2).
+ * Output: documentation/beacons/captures/*.png (device scale factor 2), in the
+ * dark theme; with CAPTURE_THEME=light, the light theme in captures/theme-clair/.
  */
 
-const OUT = "documentation/beacons/captures";
+const THEME = process.env.CAPTURE_THEME === "light" ? "light" : "dark";
+const OUT = THEME === "light" ? "documentation/beacons/captures/theme-clair" : "documentation/beacons/captures";
 
 async function account(browser: Browser, email: string, options: { premium: boolean; adminPage?: Page; mobile?: boolean }) {
   const context = await browser.newContext(
-    options.mobile ? { ...devices["iPhone 13"], locale: "fr-FR", timezoneId: "Europe/Paris" } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "fr-FR", timezoneId: "Europe/Paris" },
+    options.mobile ? { ...devices["iPhone 13"], colorScheme: THEME, locale: "fr-FR", timezoneId: "Europe/Paris" } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: THEME, locale: "fr-FR", timezoneId: "Europe/Paris" },
   );
   const page = await context.newPage();
   await signUp(page, email, "Démo");
@@ -37,7 +39,7 @@ test("captures d’écran de l’application (données de démonstration)", asyn
   );
   const top = rows[0].slug;
 
-  const visitor = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: "fr-FR" });
+  const visitor = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: THEME, locale: "fr-FR" });
   await shot(await visitor.newPage(), "/", "01-accueil.png");
   await visitor.close();
 

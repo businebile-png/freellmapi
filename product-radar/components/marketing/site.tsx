@@ -3,6 +3,7 @@ import { Menu } from "lucide-react";
 import type { ReactNode } from "react";
 import { BrandLink } from "@/components/app/brand";
 import { buttonClasses } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { PRODUCT_DISCLAIMER } from "@/content/offer-copy";
 
 const NAV = [
@@ -17,14 +18,15 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
     <header className="border-b border-rule">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <BrandLink href="/" />
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
           {NAV.map((item) => (
             <Link key={item.href} href={item.href} className="inline-flex min-h-10 items-center rounded-md px-3 text-sm text-muted hover:text-text">
               {item.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
           {signedIn ? (
             <Link href="/app" className={buttonClasses("primary", "sm")}>
               Ouvrir l’application
@@ -40,7 +42,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
             </>
           )}
         </div>
-        <details className="relative md:hidden">
+        <details className="relative lg:hidden">
           <summary className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-rule px-3 text-sm text-text">
             <Menu className="size-4" aria-hidden="true" />
             Menu
@@ -65,6 +67,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
                 </Link>
               </>
             )}
+            <ThemeToggle variant="row" className="mt-1 border-t border-rule pt-1" />
           </div>
         </details>
       </div>

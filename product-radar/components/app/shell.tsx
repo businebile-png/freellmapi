@@ -22,6 +22,7 @@ import { signOutAction } from "@/app/(auth)/actions";
 import { BrandLink } from "@/components/app/brand";
 import { NavLink } from "@/components/app/nav-link";
 import { Badge } from "@/components/ui/display";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import type { Entitlement } from "@/features/billing/entitlement";
 import { formatDate } from "@/lib/format";
 import { t } from "@/lib/i18n";
@@ -98,6 +99,7 @@ export function AppShell({ children, user, staff, entitlement, unreadAlerts }: S
             <p className="truncate text-[13px] text-faint">{user.email}</p>
             <div className="mt-2"><AccessBadge staff={staff} entitlement={entitlement} /></div>
           </div>
+          <ThemeToggle variant="row" />
           <SignOut />
         </div>
       </aside>
@@ -118,6 +120,7 @@ export function AppShell({ children, user, staff, entitlement, unreadAlerts }: S
                 <p className="truncate text-sm text-text">{user.email}</p>
                 <div className="mt-2"><AccessBadge staff={staff} entitlement={entitlement} /></div>
               </div>
+              <ThemeToggle variant="row" />
               <SignOut />
             </div>
           </div>

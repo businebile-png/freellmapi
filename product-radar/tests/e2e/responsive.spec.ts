@@ -1,10 +1,12 @@
 import { devices, expect, test, type Page } from "@playwright/test";
 import { db, newAdmin, newCustomer, recordPayment, signUp, uniqueEmail } from "./helpers";
 
-/** Two phone widths: 390 px (iPhone 13) and 320 px (iPhone SE), both on Chromium. */
+/** Two phone widths, 390 px (iPhone 13) and 320 px (iPhone SE), and a 768 px tablet (iPad Mini), all on Chromium. */
 const PHONES = [
   { name: "iPhone 13", options: devices["iPhone 13"] },
   { name: "iPhone SE", options: devices["iPhone SE"] },
+  // Tablet: the width where the public header switches layouts (found by Hallmark's checker).
+  { name: "iPad Mini", options: devices["iPad Mini"] },
 ];
 
 const PUBLIC_PATHS = ["/", "/tarifs", "/fonctionnalites", "/faq", "/contact", "/connexion", "/inscription", "/mot-de-passe-oublie", "/conditions", "/remboursement", "/confidentialite", "/mentions-legales"];

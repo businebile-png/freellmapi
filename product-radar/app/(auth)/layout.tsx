@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandLink } from "@/components/app/brand";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export const metadata: Metadata = { robots: { index: false, follow: true } };
 
@@ -10,9 +11,12 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-col">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <BrandLink href="/" />
-        <Link href="/tarifs" className="text-sm text-muted hover:text-text">
-          Tarif
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link href="/tarifs" className="text-sm text-muted hover:text-text">
+            Tarif
+          </Link>
+          <ThemeToggle />
+        </div>
       </header>
       <main id="contenu" className="flex flex-1 items-start justify-center px-4 py-8 sm:py-14">
         <div className="w-full max-w-md">{children}</div>
